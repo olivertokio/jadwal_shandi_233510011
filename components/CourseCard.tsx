@@ -1,6 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-const CourseCard = ({ course }) => (
+import type { Course } from '../data/jadwalData';
+
+type CourseCardProps = {
+  course: Course;
+};
+
+const CourseCard = ({ course }: CourseCardProps) => (
   <View style={styles.card}>
     <View style={styles.headerRow}>
       <View style={styles.titleGroup}>

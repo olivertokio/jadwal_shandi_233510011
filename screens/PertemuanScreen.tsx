@@ -1,9 +1,11 @@
+import type { ListRenderItem } from 'react-native';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import MeetingCard from '../components/MeetingCard';
 import { pertemuanData } from '../data/jadwalData';
+import type { Meeting } from '../data/jadwalData';
 
-const renderItem = ({ item }) => <MeetingCard meeting={item} />;
+const renderItem: ListRenderItem<Meeting> = ({ item }) => <MeetingCard meeting={item} />;
 
 const PertemuanScreen = () => (
   <FlatList

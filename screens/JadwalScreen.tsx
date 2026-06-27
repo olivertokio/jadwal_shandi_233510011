@@ -2,9 +2,10 @@ import { SectionList, StyleSheet, Text, View } from 'react-native';
 
 import ScheduleCard from '../components/ScheduleCard';
 import { jadwalMingguanData } from '../data/jadwalData';
+import type { Schedule, ScheduleSection } from '../data/jadwalData';
 
 const JadwalScreen = () => (
-  <SectionList
+  <SectionList<Schedule, ScheduleSection>
     sections={jadwalMingguanData}
     keyExtractor={(item) => item.id}
     renderItem={({ item }) => <ScheduleCard schedule={item} />}

@@ -1,5 +1,6 @@
-import { useState } from 'react';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import type { ComponentProps, ComponentType } from 'react';
+import { useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -7,7 +8,18 @@ import JadwalScreen from './screens/JadwalScreen';
 import PertemuanScreen from './screens/PertemuanScreen';
 import RingkasanScreen from './screens/RingkasanScreen';
 
-const tabs = [
+type TabKey = 'ringkasan' | 'pertemuan' | 'jadwal';
+type MaterialIconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
+
+type TabConfig = {
+  key: TabKey;
+  label: string;
+  icon: MaterialIconName;
+  title: string;
+  subtitle: string;
+};
+
+const tabs: TabConfig[] = [
   {
     key: 'ringkasan',
     label: 'Ringkasan',
@@ -31,16 +43,16 @@ const tabs = [
   },
 ];
 
-const screens = {
+const screens: Record<TabKey, ComponentType> = {
   ringkasan: RingkasanScreen,
   pertemuan: PertemuanScreen,
   jadwal: JadwalScreen,
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('ringkasan');
+  const [activeTab, setActiveTab] = useState<TabKey>('ringkasan');
   const ActiveScreen = screens[activeTab];
-  const activeTabConfig = tabs.find((tab) => tab.key === activeTab);
+  const activeTabConfig = tabs.find((tab) => tab.key === activeTab) ?? tabs[0];
 
   return (
     <SafeAreaView style={styles.safeArea}>

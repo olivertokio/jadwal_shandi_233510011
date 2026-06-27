@@ -1,6 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-const MeetingCard = ({ meeting }) => (
+import type { Meeting } from '../data/jadwalData';
+
+type MeetingCardProps = {
+  meeting: Meeting;
+};
+
+const MeetingCard = ({ meeting }: MeetingCardProps) => (
   <View style={styles.card}>
     <View style={styles.topRow}>
       <Text style={styles.courseName}>{meeting.mataKuliah}</Text>

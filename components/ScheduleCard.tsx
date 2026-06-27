@@ -1,6 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-const ScheduleCard = ({ schedule }) => (
+import type { Schedule } from '../data/jadwalData';
+
+type ScheduleCardProps = {
+  schedule: Schedule;
+};
+
+const ScheduleCard = ({ schedule }: ScheduleCardProps) => (
   <View style={styles.card}>
     <View style={styles.timeBox}>
       <Text style={styles.time}>{schedule.jam}</Text>

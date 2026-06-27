@@ -1,4 +1,32 @@
-export const mataKuliahData = [
+export type Course = {
+  id: string;
+  kode: string;
+  nama: string;
+  sks: number;
+  dosen: string;
+};
+
+export type Meeting = {
+  id: string;
+  mataKuliah: string;
+  pertemuan: number;
+  topik: string;
+  tanggal: string;
+};
+
+export type Schedule = {
+  id: string;
+  mataKuliah: string;
+  ruangan: string;
+  jam: string;
+};
+
+export type ScheduleSection = {
+  title: string;
+  data: Schedule[];
+};
+
+export const mataKuliahData: Course[] = [
   {
     id: 'mk-001',
     kode: 'BD-VIC',
@@ -43,7 +71,7 @@ export const mataKuliahData = [
   },
 ];
 
-export const pertemuanData = [
+export const pertemuanData: Meeting[] = [
   {
     id: 'pt-001',
     mataKuliah: 'Big Data',
@@ -123,7 +151,7 @@ export const pertemuanData = [
   },
 ];
 
-export const jadwalMingguanData = [
+export const jadwalMingguanData: ScheduleSection[] = [
   {
     title: 'Senin',
     data: [
